@@ -19,6 +19,7 @@ let next_line lexbuf =
 let spaces      = [' ' '\r']+
 let newline     = '\r' | '\n' | "\r\n"
 let digit       = ['0'-'9']
+let parentheses = '(' | ')'
 
 rule read =
   parse
@@ -32,6 +33,8 @@ rule read =
   | "-"       { MINUS }
   | "*"       { MUL   }
   | "/"       { DIV   }
+  | "("       { START_PAREN }
+  | ")"       { END_PAREN }
   | _
                    { unexpected (Lexing.lexeme lexbuf ) }
 and skipComment =
