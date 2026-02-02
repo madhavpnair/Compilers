@@ -31,6 +31,7 @@ rule read =
   | "+"       { PLUS }
   | "-"       { MINUS }
   | "*"       { MUL   }
+  | "/"       { DIV   }
   | _
                    { unexpected (Lexing.lexeme lexbuf ) }
 and skipComment =

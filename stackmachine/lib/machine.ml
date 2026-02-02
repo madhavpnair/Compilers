@@ -47,6 +47,7 @@ module Pretty = struct
     | Plus  -> "plus"
     | Minus -> "minus"
     | Mul   -> "mul"
+    | Div   -> "div"
 
   (** pretty print an instruction *)
   let instruction (i : inst) : string  =

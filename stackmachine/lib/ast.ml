@@ -79,6 +79,7 @@ type expr = Const of int
 and binOp = Plus
           | Minus
           | Mul
+          | Div
 
 (** {2 Helper functions for building expression }
 
@@ -93,6 +94,9 @@ let minus e1 e2 = Op (e1, Minus, e2)
 (** A more convenient way to build [e₁ * e₂] *)
 let mul e1 e2 = Op (e1, Mul, e2)
 
+(** A more convenient way to build [e₁ / e₂] *)
+let div e1 e2 = Op (e1, Div, e2)
+
 (**
 
 This function gives the meaning of each operator as an [int -> int -> int]
@@ -105,3 +109,4 @@ let binOpDenote = function
   | Plus  -> Int.add
   | Minus -> Int.sub
   | Mul   -> Int.mul
+  | Div   -> Int.div
