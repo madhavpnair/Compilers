@@ -1,0 +1,4 @@
+(executable
+ (public_name tc)
+ (name main)
+ (libraries tiger))
