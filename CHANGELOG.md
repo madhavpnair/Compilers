@@ -1,7 +1,7 @@
 Here the weekly work gets updated
 
 ## 02-02-2016 to 09-02-26<br>
-created a copy of the [stackmachine repo](https://gitlab.com/piyush-kurur/stackmachine-ocaml)  and extended it to support division and parenthesis
+created a copy of the [stackmachine repo](https://gitlab.com/piyush-kurur/stackmachine-ocaml)  and extended it to support `division` and `parentheses`
 ### Division support
 - captured the `binOp` `Div(/)` in `ast.ml` and implemented in `machine.ml`
 - included it as a valid token `DIV` in `lexer.mll`
