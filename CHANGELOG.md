@@ -1,6 +1,6 @@
 Here the weekly work gets updated
 
-## 02-02-2016 to 09-02-26<br>
+## 02-02-2026 to 09-02-2026<br>
 created a copy of the [stackmachine repo](https://gitlab.com/piyush-kurur/stackmachine-ocaml)  and extended it to support `division` and `parentheses`
 ### Division support
 - captured the `binOp` `Div(/)` in `ast.ml` and implemented in `machine.ml`
