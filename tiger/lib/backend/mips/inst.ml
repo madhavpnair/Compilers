@@ -47,7 +47,8 @@ type ('l, 'r) t =
   
   | Move of 'r * 'r
 
-  | Label of 'l
+  | Syscall
+
 
 
 
@@ -72,7 +73,7 @@ let pretty pr_r = function
 
   | Move (rd, rs) -> Printf.sprintf "move %s, %s" (pr_r rd) (pr_r rs)
 
-  | Label label -> Printf.sprintf "%s:" label
+  | Syscall -> Printf.sprintf "syscall"
 
   | J (label) -> Printf.sprintf "j %s" label
   | Jal (label) -> Printf.sprintf "jal %s" label
@@ -120,7 +121,7 @@ let resolve_labels (f: 'l -> string) (instr : ('l, 'r) t) : (string,'r) t =
   | Sh (r, lbl) -> Sh (r, l lbl)
   | Sw (r, lbl) -> Sw (r, l lbl)
   | Sd (r, lbl) -> Sd (r, l lbl)
-  | Label lbl -> Label (l lbl)
+  (* | Label lbl -> Label (l lbl) *)
   (*partial match error debugged*)
   | Add (rd, rs, op) -> Add (rd, rs, op)
   | Sub (rd, rs, op) -> Sub (rd, rs, op) 
@@ -140,4 +141,5 @@ let resolve_labels (f: 'l -> string) (instr : ('l, 'r) t) : (string,'r) t =
   | Move (rd, rs) -> Move (rd, rs)
   | Jalr (r) -> Jalr (r)
   | Jr (r) -> Jr (r)
+  | Syscall -> Syscall
 
