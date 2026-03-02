@@ -18,4 +18,12 @@ initialized a new dune project `tiger` and setup the initial directory structure
 - `tiger/lib/` contains `ast.ml` which captures the ast of the source language (tiger), `parser.mly` for the `menhir` source for the tiger language parser and `lexer.mll` will have the `ocamllex` source for the lexer
 - `tiger/lib/backend` contains the `/mips` where the code relevant to MIPS target goes including `ast.ml` for MIPS assembly language
 
+## 16-02-2026 to 23-02-2026
+## The MIPS Backend
+created `tiger/lib/backend/mips` for capturing the ISA of mips and pretty printing
+- `reg.ml` captures all 32 registers in `Reg.t`and has function for pretty printing all those registers
+- `inst.ml` captures the essential mips instructions in `Inst.t`, and has functions to resolve the `label` type to `string` type and pretty print the instructions
+- `mips.ml` combines the two modules and pretty prints mips assembly code
+- tested this backend assembly emission
+
 
