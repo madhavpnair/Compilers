@@ -123,6 +123,25 @@ let resolve_labels (f: 'l -> string) (instr : ('l, 'r) t) : (string,'r) t =
   | Sd (r, lbl) -> Sd (r, l lbl)
   (* | Label lbl -> Label (l lbl) *)
   (*partial match error debugged*)
-  | _ -> instr
+  | Add (rd, rs, op) -> Add (rd, rs, op)
+  | Sub (rd, rs, op) -> Sub (rd, rs, op) 
+  | Mul (rd, rs, op) -> Mul (rd, rs, op)
+  | Div (rd, rs, op) -> Div (rd, rs, op)
+  | Addi (rd, rs, imm) -> Addi (rd, rs, imm)
+  | Not (rd, rs) -> Not (rd, rs)
+  | Or (rd, rs, op) -> Or (rd, rs, op)
+  | Ori (rd, rs, imm) -> Ori (rd, rs, imm)
+  | Nor (rd, rs, op) -> Nor (rd, rs, op)
+  | Sll (rd, rs, imm) -> Sll (rd, rs, imm)
+  | Sllv (rd, rs, op) -> Sllv (rd, rs, op)
+  | Srl (rd, rs, imm) -> Srl (rd, rs, imm)
+  | Srlv (rd, rs, op) -> Srlv (rd, rs, op)
+  | Xor (rd, rs, op) -> Xor (rd, rs, op)
+  | Xori (rd, rs, imm) -> Xori (rd, rs, imm)
+  | Move (rd, rs) -> Move (rd, rs)
+  | Jalr (r) -> Jalr (r)
+  | Jr (r) -> Jr (r)
+  | Syscall -> Syscall
+
  
 
