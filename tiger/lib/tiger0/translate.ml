@@ -47,7 +47,7 @@ type location =
   | InReg of Reg.t 
   | Spilled of string
 
-
+(*register allocation and spilling*)
 let get_loc (t : Temp.temp) : location =
   let i = temp_to_int t in
   if i < 10 then 
