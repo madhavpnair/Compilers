@@ -19,7 +19,7 @@ let rec translate_expr (e : Ast.expr) (st : Temp.temp ST.t) : (Temp.temp * Ir.in
   match e with
   | Const i ->
       let t = Temp.newTemp () in
-      (t, [MoveI (t, i)])
+      (t, [MoveI (t, i)]) (*not loading from memory*)
   | Var name ->
       (match ST.find_opt name st with
        | Some t -> (t, [])
@@ -39,5 +39,19 @@ let translate_stmt (s : Ast.stmt) (st : Temp.temp ST.t) : (Ir.inst list * Temp.t
   | Print exp ->
       let (t, insts) = translate_expr exp st in
       (insts @ [Print t], st)
+
+
+
+
+(*naive register allocation*)
+(*couldn't find a better temp -> int w/o editing Temp module*)
+external temp_to_int : Temp.temp -> int = "%identity"
+
+let reg_alloc (t : Temp.temp) : Reg.t = 
+  match temp_to_int t with
+  | 0 -> Reg.T0 | 1 -> Reg.T1 | 2 -> Reg.T2 | 3 -> Reg.T3
+  | 4 -> Reg.T4 | 5 -> Reg.T5 | 6 -> Reg.T6 | 7 -> Reg.T7
+  | 8 -> Reg.T8 | 9 -> Reg.T9
+  | _ -> failwith "No MIPS Registers available"
 
 
