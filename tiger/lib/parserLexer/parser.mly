@@ -7,10 +7,11 @@ open Tiger0.Ast
 %token PLUS MINUS MUL DIV
 %token ASSIGN PRINT SEMI
 %token EOF
+%token LPAREN RPAREN
 
 %left PLUS MINUS
 %left MUL DIV
-// %nonassoc UMINUS 
+%nonassoc UMINUS 
 
 %start <prog> prog
 
@@ -39,5 +40,7 @@ expr:
   | e1 = expr MINUS e2 = expr { Op(e1, Minus, e2) }
   | e1 = expr MUL   e2 = expr { Op(e1, Mul, e2) }
   | e1 = expr DIV   e2 = expr { Op(e1, Div, e2) }
+  | MINUS e = expr %prec UMINUS { Op(Const 0, Minus, e) }
+  | LPAREN e = expr RPAREN { e }
 ;
 %%

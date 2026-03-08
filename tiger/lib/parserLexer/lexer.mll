@@ -35,6 +35,8 @@ rule read =
   | "-"       { MINUS }
   | "*"       { MUL   }
   | "/"       { DIV   }
+  | "("       { LPAREN }
+  | ")"       { RPAREN }
 
   | "print"   { PRINT }
   | ":="      { ASSIGN }
