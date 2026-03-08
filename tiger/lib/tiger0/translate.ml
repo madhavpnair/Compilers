@@ -59,3 +59,53 @@ let get_loc (t : Temp.temp) : location =
   else 
     Spilled ("temp_" ^ string_of_int i)
 
+(*ir -> mips*)
+
+let ir_to_mips (stmt : Ir.inst) : (string, Reg.t) Inst.t list =
+  match stmt with
+  | MoveI (t, n) ->
+      (match get_loc t with
+       | InReg rd -> [Inst.Addi (rd, Reg.Zero, n)]
+       | Spilled label -> 
+           [Inst.Addi (Reg.V1, Reg.Zero, n); Inst.Sw (Reg.V1, label)])
+
+  | BinOp (res, t1, op, t2) ->
+      let loc_res = get_loc res in
+      let loc_1 = get_loc t1 in
+      let loc_2 = get_loc t2 in
+
+      (*Load t1 into $t8 if it's in memory*)
+      let load1, r1 = match loc_1 with 
+        | InReg r -> [], r 
+        | Spilled l -> [Inst.Lw (Reg.T8, l)], Reg.T8 in
+      
+      (*similarly for t2*)
+      let load2, r2 = match loc_2 with 
+        | InReg r -> [], r 
+        | Spilled l -> [Inst.Lw (Reg.T9, l)], Reg.T9 in
+
+      (* $v1 for spilling result*)
+      let target_reg = match loc_res with 
+            | InReg r -> r 
+            | Spilled _ -> Reg.V1 in
+
+      let mips_op = match op with
+        | Plus  -> Inst.Add (target_reg, r1, Reg r2)
+        | Minus -> Inst.Sub (target_reg, r1, Reg r2)
+        | Mul   -> Inst.Mul (target_reg, r1, Reg r2)
+        | Div   -> Inst.Div (target_reg, r1, Reg r2) in
+
+      let store_back = match loc_res with 
+        | InReg _ -> [] 
+        | Spilled l -> [Inst.Sw (Reg.V1, l)] in
+
+      load1 @ load2 @ [mips_op] @ store_back
+
+  | Print t ->
+      let load, r = match get_loc t with 
+        | InReg r -> [], r 
+        | Spilled l -> [Inst.Lw (Reg.T8, l)], Reg.T8 in  (*using $t8*)
+      load @ [Inst.Addi (Reg.V0, Reg.Zero, 1); Inst.Move (Reg.A0, r); Inst.Syscall]
+
+  | _ -> []
+
