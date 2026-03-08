@@ -59,7 +59,7 @@ let get_loc (t : Temp.temp) : location =
   else 
     Spilled ("temp_" ^ string_of_int i)
 
-(*ir -> mips*)
+(*ir -> mips goes here*)
 
 let ir_to_mips (stmt : Ir.inst) : (string, Reg.t) Inst.t list =
   match stmt with
@@ -108,4 +108,18 @@ let ir_to_mips (stmt : Ir.inst) : (string, Reg.t) Inst.t list =
       load @ [Inst.Addi (Reg.V0, Reg.Zero, 1); Inst.Move (Reg.A0, r); Inst.Syscall]
 
   | _ -> []
+
+
+
+let generate_data_section () =
+  let last_used = temp_to_int (Temp.newTemp ()) - 1 in
+  if last_used < 10 then ""
+  else
+    let rec build_labels id acc =
+      if id > last_used then acc (*spilled enough*)
+      else build_labels (id + 1) (acc ^ "temp_" ^ string_of_int id ^ ": .word 0\n")
+    in
+    ".data\n" ^ build_labels 10 ""
+
+
 
