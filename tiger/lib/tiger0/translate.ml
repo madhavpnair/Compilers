@@ -122,4 +122,26 @@ let generate_data_section () =
     ".data\n" ^ build_labels 10 ""
 
 
+let compile (prog : Ast.stmt list) : string = 
+  let rec ast_to_ir pgm st = 
+    match pgm with
+    | [] -> []
+    | s :: rest -> 
+        let insts, next_st = translate_stmt s st in 
+        insts @ ast_to_ir rest next_st
+  in
+  let ir_list = ast_to_ir prog ST.empty in
+  
+  let data_sec = generate_data_section () in
+
+  let mips_instrs = List.concat (List.map ir_to_mips ir_list) in
+
+  let pr_reg = Reg.pretty in
+  let body = List.map (fun i -> "  " ^ Inst.pretty pr_reg i) mips_instrs in
+  
+  data_sec ^ "\n.text\n.globl main\n\nmain:\n" ^ 
+  (String.concat "\n" body) ^ 
+  "\n  li $v0, 10\n  syscall" 
+  
+  (*li $v0, 10; syscall is exit syscall*)
 
