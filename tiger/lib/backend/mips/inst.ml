@@ -26,7 +26,7 @@ type ('l, 'r) t =
   | Beqz of 'r * 'l 
   | Bne of 'r * 'r operand * 'l
   | Bnez of 'r * 'l
-  | Bgt of 'r * 'r operand * 'l
+  | Bgt of 'r * 'r operand * 'l (*for for loop*)
   | Bgtz of 'r * 'l
 
   | J of 'l
@@ -48,6 +48,7 @@ type ('l, 'r) t =
   | Move of 'r * 'r
 
   | Syscall
+  | Label of 'l
 
 
 
@@ -84,6 +85,7 @@ let pretty pr_r = function
   | Beq (rs, op, label) -> Printf.sprintf "beq %s, %s, %s" (pr_r rs) (pretty_operand pr_r op) label
   | Beqz (rs, label) -> Printf.sprintf "beqz %s, %s" (pr_r rs) label
   | Bne (rs, op, label) -> Printf.sprintf "bne %s, %s, %s" (pr_r rs) (pretty_operand pr_r op) label
+  | Bgt (rs, op, label) -> Printf.sprintf "bgt %s, %s, %s" (pr_r rs) (pretty_operand pr_r op) label
 
   | La (rd, label) -> Printf.sprintf "la %s, %s" (pr_r rd) label
   | Lb (rd, label) -> Printf.sprintf "lb %s, %s" (pr_r rd) label
@@ -95,6 +97,8 @@ let pretty pr_r = function
   | Sh (rd, label) -> Printf.sprintf "sh %s, %s" (pr_r rd) label
   | Sw (rd, label) -> Printf.sprintf "sw %s, %s" (pr_r rd) label
   | Sd (rd, label) -> Printf.sprintf "sd %s, %s" (pr_r rd) label
+
+  | Label label -> Printf.sprintf "%s:" label
 
   | _ -> "unimplemented instruction"
 
@@ -121,7 +125,8 @@ let resolve_labels (f: 'l -> string) (instr : ('l, 'r) t) : (string,'r) t =
   | Sh (r, lbl) -> Sh (r, l lbl)
   | Sw (r, lbl) -> Sw (r, l lbl)
   | Sd (r, lbl) -> Sd (r, l lbl)
-  (* | Label lbl -> Label (l lbl) *)
+  | Label lbl -> Label (l lbl)
+  
   (*partial match error debugged*)
   | Add (rd, rs, op) -> Add (rd, rs, op)
   | Sub (rd, rs, op) -> Sub (rd, rs, op) 
