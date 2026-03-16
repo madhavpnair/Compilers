@@ -187,7 +187,11 @@ let compile (prog : Ast.stmt list) : string =
   let mips_instrs = List.concat (List.map ir_to_mips ir_list) in
 
   let pr_reg = Reg.pretty in
-  let body = List.map (fun i -> "  " ^ Inst.pretty pr_reg i) mips_instrs in
+  let body = List.map (fun i -> 
+      match i with 
+      | Inst.Label _ -> Inst.pretty pr_reg i
+      | _ -> "  " ^ Inst.pretty pr_reg i
+      ) mips_instrs in
   
   data_sec ^ "\n.text\n.globl main\n\nmain:\n" ^ 
   (String.concat "\n" body) ^ 
