@@ -8,6 +8,8 @@ open Tiger0.Ast
 %token ASSIGN PRINT SEMI
 %token EOF
 %token LPAREN RPAREN
+%token FOR TO DO DONE
+%token EQ
 
 %left PLUS MINUS
 %left MUL DIV
@@ -31,6 +33,8 @@ stmts:
 stmt:
   | id = ID ASSIGN e = expr { Assign(id, e) }
   | PRINT e = expr          { Print(e) }
+  | FOR id = ID EQ c1 = INT TO c2 = INT DO s = list(stmt) DONE 
+                            { For(id, c1, c2, s) }
 ;
 
 expr:

@@ -41,6 +41,11 @@ rule read =
   | "print"   { PRINT }
   | ":="      { ASSIGN }
   | ";"       { SEMI }
+  | "for"     { FOR }
+  | "to"      { TO }
+  | "do"      { DO }
+  | "done"    { DONE }
+  | "="       { EQ }   
 
   | digit+ as n   {INT(int_of_string n)}
   | id as name { ID(name) }
