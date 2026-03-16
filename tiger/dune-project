@@ -1,5 +1,7 @@
 (lang dune 3.21)
 
+(using menhir 2.1)
+
 (name tiger)
 
 (generate_opam_files true)
