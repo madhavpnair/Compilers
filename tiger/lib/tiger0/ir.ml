@@ -1,5 +1,6 @@
 open Temp
 type temp = Temp.temp
+type label = Temp.label
 
 type binOp = Plus | Minus | Mul | Div
 type var = string
