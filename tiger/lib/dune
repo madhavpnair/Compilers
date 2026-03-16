@@ -1,2 +1,9 @@
 (library
- (name tiger))
+ (name tiger)
+ (public_name tiger)
+
+)
+(include_subdirs qualified) 
+
+
+
