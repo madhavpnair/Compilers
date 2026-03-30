@@ -14,13 +14,15 @@ module BasicBlocks (I : INST) = struct
     | [] -> finished_blocks
     | _  -> current_block :: finished_blocks
 
+  type inst_category = 
+    | Ordinary
+    | Target  
+    | Jump   
+    | Both
+
   let basicBlocks (ins : I.t list) : block list =
     
-    type inst_category = 
-      | Ordinary
-      | Target  
-      | Jump   
-      | Both
+
 
     let categorize i =
       match I.isTarget i, I.isJumpLike i with
@@ -28,6 +30,8 @@ module BasicBlocks (I : INST) = struct
       | true,  false -> Target
       | false, true  -> Jump
       | true,  true  -> Both
+
+    in
 
     (* do in reverse order using List.fold_right *)
     let build_blocks instruction (current_block, completed_blocks) =
@@ -40,7 +44,7 @@ module BasicBlocks (I : INST) = struct
           
       | Target -> 
           ([], emit (instruction :: current_block) completed_blocks)
-          
+      (*this should be a single block*)
       | Both ->  ([], [instruction] :: emit current_block completed_blocks)
 
     in
