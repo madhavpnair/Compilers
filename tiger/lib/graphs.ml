@@ -5,7 +5,8 @@ type 'a graph
 
 val empty   : unit -> 'a graph
 val newNode : 'a graph -> 'a  -> node (*no new graph is returned . this implies graph is mutable*)
-val addEdge : (node * node) -> unit
+(* val addEdge : (node * node) -> unit *)
+val addEdge : 'a graph -> node -> node -> unit
 
 val succ    : 'a graph -> node -> node list (* look up the hash table*)
 val pred    : 'a graph -> node -> node list (* seperate hash table needed*)
@@ -32,13 +33,6 @@ module Make() : MG = struct
     decoration : 'a HT.t;
   }
 
-  (*taken from Temp module*)
-  (* let v = ref 0
-  let fresh () =
-    let t = !nextTemp in
-    nextTemp := t + 1;
-    t *)
-  
   let newNode g a = 
     let n = g.count in 
     g.count <- n + 1; (*since count is mutable*)
