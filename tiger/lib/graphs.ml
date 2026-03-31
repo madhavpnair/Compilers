@@ -1,3 +1,10 @@
+(* unexpected error - hash function not provided in the Int module!! - Define a custom module that perfectly matches Hashtbl.HashedType *)
+module Int = struct
+  type t = int
+  let equal (a : int) (b : int) = a = b
+  let hash (x : int) = Hashtbl.hash x
+end
+
 module type MGRAPH = sig  (*mutable graph*)
 
 type node
@@ -37,15 +44,19 @@ module Make() : MG = struct
     let n = g.count in 
     g.count <- n + 1; (*since count is mutable*)
     HT.add g.decoration n a;
+    HT.add g.adj n []; (*init an empty adj list for the new node *)
     n
+
 
   let empty() : 'a graph =
     let g : 'a graph = {
       count = 0;
       adj = HT.create 0;
       decoration = HT.create 0;
-    };
+    } in
     g
+
+
   
 
 end
