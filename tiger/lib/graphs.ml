@@ -1,10 +1,3 @@
-(* unexpected error - hash function not provided in the Int module!! - Define a custom module that perfectly matches Hashtbl.HashedType *)
-module Int = struct
-  type t = int
-  let equal (a : int) (b : int) = a = b
-  let hash (x : int) = Hashtbl.hash x
-end
-
 module type MGRAPH = sig  (*mutable graph*)
 
 type node
