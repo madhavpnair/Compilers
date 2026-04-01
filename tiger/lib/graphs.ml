@@ -49,7 +49,29 @@ module Make() : MG = struct
     } in
     g
 
+  
+  let addEdge (g : 'a graph) (node1 : node) (node2 : node) : unit =
 
+    let getAdj g node1 =
+      match HT.find_opt g.adj node1 with
+        | Some neighbors -> neighbors
+        | None -> []
+    in
+
+    let checkEdgeExists (node1 : node) (node2 : node) : bool =
+      List.mem node2 (getAdj g node1)
+    in
+
+    let updateAdj (adj : node list HT.t) (node1 : node) (node2 : node) : unit=
+      match checkEdgeExists node1 node2 with
+        | false -> HT.replace adj node1 (node2 :: getAdj g node1);    (*HT.add shadows old data while HT.replace overwrites it*)
+                   HT.replace adj node2 (node1 :: getAdj g node2)     (*undirected graph*)
+        | true -> ()
+
+    in
+    updateAdj g.adj node1 node2
+
+end
   
 
 end
