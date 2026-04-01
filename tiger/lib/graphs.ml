@@ -74,7 +74,7 @@ module Make() : MGRAPH = struct
       List.mem node2 (getAdj_or_pred g.adj node1)
     in
 
-    let updateAdj_or_pred (g : 'a graph) (node1 : node) (node2 : node) : unit=
+    let updateAdj_or_pred () : unit =
       match checkEdgeExists node1 node2 with
         | false -> HT.replace g.adj node1 (node2 :: getAdj_or_pred g.adj node1);    
                    HT.replace g.pred_table node2 (node1 :: getAdj_or_pred g.pred_table node2)   (*HT.add shadows old data while HT.replace overwrites it*)
@@ -82,7 +82,7 @@ module Make() : MGRAPH = struct
         | true -> ()
 
     in
-    updateAdj_or_pred g node1 node2
+    updateAdj_or_pred ()
 
   let succ (g : 'a graph) (nod : node) : node list =
     getAdj_or_pred g.adj nod
