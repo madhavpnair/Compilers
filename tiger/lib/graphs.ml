@@ -1,3 +1,10 @@
+ (* unexpected error - hash function not provided in the Int module!! - Define a custom module that perfectly matches Hashtbl.HashedType *)
+module Int = struct
+  type t = int
+  let equal (a : int) (b : int) = a = b
+  let hash (x : int) = Hashtbl.hash x
+end
+
 module type MGRAPH = sig  (*mutable graph*)
 
 type node
@@ -30,6 +37,7 @@ module Make() : MG = struct
   type 'a graph = {
     mutable count : int;
     adj : node list HT.t;
+    pred_table : node list HT.t;
     decoration : 'a HT.t;
   }
 
@@ -38,6 +46,7 @@ module Make() : MG = struct
     g.count <- n + 1; (*since count is mutable*)
     HT.add g.decoration n a;
     HT.add g.adj n []; (*init an empty adj list for the new node *)
+    HT.add g.pred_table n []; (*init an empty pred list for the new node*)
     n
 
 
@@ -45,9 +54,11 @@ module Make() : MG = struct
     let g : 'a graph = {
       count = 0;
       adj = HT.create 0;
+      pred_table = HT.create 0;
       decoration = HT.create 0;
     } in
     g
+<<<<<<< HEAD
 
   
   let addEdge (g : 'a graph) (node1 : node) (node2 : node) : unit =
@@ -73,16 +84,36 @@ module Make() : MG = struct
     updateAdj g.adj node1 node2
 
 
+=======
+  
+  (*helper function for addEdge, pred, succ - can be used to get the adj list(successors) or predecessors*)
+  let getAdj_or_pred (ht : node list HT.t ) (nod : node) : node list =
+      match HT.find_opt ht nod with
+        | Some neighbors -> neighbors
+        | None -> []
+>>>>>>> eb10f91 (edit addEdge helpers and implement succ and pred)
   
 
+  let addEdge (g : 'a graph) (node1 : node) (node2 : node) : unit =
+
+    let checkEdgeExists (node1 : node) (node2 : node) : bool =
+      List.mem node2 (getAdj_or_pred g.adj node1)
+    in
+
+    let updateAdj_or_pred (g : 'a graph) (node1 : node) (node2 : node) : unit=
+      match checkEdgeExists node1 node2 with
+        | false -> HT.replace g.adj node1 (node2 :: getAdj_or_pred g.adj node1);    
+                   HT.replace g.pred_table node2 (node1 :: getAdj_or_pred g.pred_table node2)   (*HT.add shadows old data while HT.replace overwrites it*)
+                   
+        | true -> ()
+
+    in
+    updateAdj_or_pred g node1 node2
+
+  let succ (g : 'a graph) (nod : node) : node list =
+    getAdj_or_pred g.adj nod
+  
+  let pred (g : 'a graph) (nod : node) : node list =
+    getAdj_or_pred g.pred_table nod
+
 end
-
-(* no of nodes as mutable state*)
-(* edge relations hashtable int : list int *)
-(* decoration is a hashtable from node to 'a*)
-
-(*hashatable is mutable unlike map*)
-(* use record for graph type*)
-
-(* use of reference*)
-(* let xref = ref 0; *)
