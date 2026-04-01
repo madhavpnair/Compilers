@@ -52,7 +52,8 @@ module Make() : MG = struct
   
   let addEdge (g : 'a graph) (node1 : node) (node2 : node) : unit =
 
-    let getAdj g node1 =
+    let getAdj (g : 'a graph) (node1 : node) : node list =
+    
       match HT.find_opt g.adj node1 with
         | Some neighbors -> neighbors
         | None -> []
@@ -71,7 +72,7 @@ module Make() : MG = struct
     in
     updateAdj g.adj node1 node2
 
-end
+
   
 
 end
