@@ -5,34 +5,36 @@ module Int = struct
   let hash (x : int) = Hashtbl.hash x
 end
 
-module type MGRAPH = sig  (*mutable graph*)
+(*mutable graph*)
+module type MGRAPH = sig  
 
-type node
-type 'a graph
-
-val empty   : unit -> 'a graph
-val newNode : 'a graph -> 'a  -> node (*no new graph is returned . this implies graph is mutable*)
-(* val addEdge : (node * node) -> unit *)
-val addEdge : 'a graph -> node -> node -> unit
-
-val succ    : 'a graph -> node -> node list (* look up the hash table*)
-val pred    : 'a graph -> node -> node list (* seperate hash table needed*)
-val label   : 'a graph -> node -> 'a
-
-(* val clear   : 'a graph -> unit *)
-val all     : 'a graph -> node list
-
-end
-
-
-module type MG = sig
   type node
+  type 'a graph
+
+  val empty   : unit -> 'a graph
+  val newNode : 'a graph -> 'a  -> node (*no new graph is returned . this implies graph is mutable*)
+  val addEdge : 'a graph -> node -> node -> unit (*edited to take graph as input*)
+
+  val succ    : 'a graph -> node -> node list (* look up the hash table adj*)
+  val pred    : 'a graph -> node -> node list (* seperate hash table needed*)
+  val label   : 'a graph -> node -> 'a
+
+  (* val clear   : 'a graph -> unit *)
+  val all     : 'a graph -> node list
+
 end
+
+
+(* module type MG = sig
+  type node
+end *)
 
 (*maintain invariants so that the users cannot disrupt*)
 (*generative module*)
-module Make() : MG = struct
+module Make() : MGRAPH = struct
+
   module HT = Hashtbl.Make(Int)
+
   type node = int
   type 'a graph = {
     mutable count : int;
@@ -87,5 +89,20 @@ module Make() : MG = struct
   
   let pred (g : 'a graph) (nod : node) : node list =
     getAdj_or_pred g.pred_table nod
+  
+  let label (g : 'a graph) (nod : node) : 'a =
+    match HT.find_opt g.decoration nod with
+      | Some label -> label
+      | None -> failwith "no label found"
 
+  let all (g : 'a graph) : node list =
+    let rec count_to_n (n : int) (acc : int list) =
+      match n with 
+        | -1 -> acc
+        | _  -> count_to_n (n-1) (n :: acc)
+    in
+    count_to_n (g.count-1) []
+
+
+    
 end
