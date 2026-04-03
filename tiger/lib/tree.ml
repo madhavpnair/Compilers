@@ -6,6 +6,8 @@ type binop = PLUS | MINUS | MUL | DIV
 type relop = EQ | NEQ | LT | GT | LE | GE
             | ULT | ULE | UGT | UGE
 
+
+(*TreeIR*)
 module IR = struct
   type eexpr =
   | CONST of int
@@ -25,6 +27,7 @@ and stmt =
   | LABEL of Temp.t
 end
 
+(*Canonical IR*)
 module Can  = struct
     type expr =
     | CONST of int
@@ -32,7 +35,7 @@ module Can  = struct
     | TEMP of Temp.t
     | BINOP of binop * expr * expr
     | MEM of expr
-    | CALL of expr * expr list
+    | CALL of expr * expr list  
 
     type stmt =
     | MOVE of expr * expr
@@ -40,9 +43,10 @@ module Can  = struct
     | JUMP of expr * Temp.t list
     | CJUMP of relop * expr * expr * Temp.t * Temp.t
     | LABEL of Temp.t
+    
 
-    type stmts = stmt list
-    type eexpr = stmts * expr
+    type stmts = stmt list     (*SEQs are destroyed*)
+    type eexpr = stmts * expr  (*lift ESEQs*)
 
 end
 
