@@ -30,10 +30,10 @@ module Canonizer = struct
                                    if is_commute(s2, ce1) then
                                       (s1 @ s2, Can.BINOP (op, ce1, ce2))
 
-                                   else 
+                                   else (*not safe to commute - stash ce1 in t and later use t in BINOP*)
                                       let t = fresh() in
-                                      let stash_e1 = [Can.MOVE (Can.TEMP t, ce1)] in
-                                      (s1 @ stash_e1 @ s2, Can.BINOP(op, Can.TEMP t, ce2))
+                                      let stash_ce1 = [Can.MOVE (Can.TEMP t, ce1)] in
+                                      (s1 @ stash_ce1 @ s2, Can.BINOP(op, Can.TEMP t, ce2))
 
 
         | IR.MEM e -> let (s, ce) = canonize_expr e in
