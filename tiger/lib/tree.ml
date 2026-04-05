@@ -15,16 +15,16 @@ module IR = struct
   | TEMP of Temp.t
   | BINOP of binop * eexpr * eexpr
   | MEM of eexpr
-  | CALL of eexpr * eexpr list
-  | ESEQ of stmt * eexpr
+  | CALL of eexpr * eexpr list 
+  | ESEQ of stmt * eexpr 
 
 and stmt =
   | MOVE of eexpr * eexpr
   | EXP of eexpr
-  | JUMP of eexpr * Temp.t list
-  | CJUMP of relop * eexpr * eexpr * Temp.t * Temp.t
+  | JUMP of eexpr * Label.t list
+  | CJUMP of relop * eexpr * eexpr * Label.t * Label.t
   | SEQ of stmt * stmt
-  | LABEL of Temp.t
+  | LABEL of Label.t
 end
 
 (*Canonical IR*)
@@ -40,9 +40,9 @@ module Can  = struct
     type stmt =
     | MOVE of expr * expr
     | EXP of expr
-    | JUMP of expr * Temp.t list
-    | CJUMP of relop * expr * expr * Temp.t * Temp.t
-    | LABEL of Temp.t
+    | JUMP of expr * Label.t list
+    | CJUMP of relop * expr * expr * Label.t * Label.t
+    | LABEL of Label.t
     
 
     type stmts = stmt list     (*SEQs are destroyed*)
