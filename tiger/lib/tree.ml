@@ -1,4 +1,6 @@
 open Temp
+open Basicblocks
+
 type binop = PLUS | MINUS | MUL | DIV
             | AND | OR
             | LSHIFT | RSHIFT | ARSHIFT | XOR
@@ -49,4 +51,20 @@ module Can  = struct
     type eexpr = stmts * expr  (*lift ESEQs*)
 
 end
+
+module CanInst (I : INST) = struct
+      type t = Can.stmt
+      let isJumpLike (t : Can.stmt) : bool =
+        match t with
+            | JUMP (e, llst) -> true
+            | CJUMP (op, e1, e2, l1, l2) -> true
+            | _ -> false
+        
+      let isTarget (t : Can.stmt) : bool =
+        match t with
+            | LABEL l -> true
+            | _ -> false
+
+end
+
 
