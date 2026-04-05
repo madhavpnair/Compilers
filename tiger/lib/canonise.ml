@@ -2,8 +2,13 @@
 open Tree
 open Temp.Temp
 
-let rec canonize_expr (e : IR.eexpr) : Can.eexpr =
+module Canonizer = struct
+
+
+  let rec canonize_expr (e : IR.eexpr) : Can.eexpr =
+
     match e with
+
         | IR.CONST i  -> ([], Can.CONST i)
         | IR.NAME lbl -> ([], Can.NAME lbl)
         | IR.TEMP t   -> ([], Can.TEMP t)
@@ -17,16 +22,47 @@ let rec canonize_expr (e : IR.eexpr) : Can.eexpr =
         | IR.CALL (e, elst)  -> 
                       let (se, ce) = canonize_expr e in
                       let carg = List.map canonize_expr elst in
-                      let sarg = List.concat (List.map fst carg) in
+                      let sarg = List.concat (List.map fst carg) in  (*list of every side effect from every argument*)
                       let earg = List.map snd carg in
                       let t = fresh() in
-                      let call_stmt = Can.MOVE(Can.TEMP t, Can.CALL (ce, earg)) in
+                      let call_stmt = Can.MOVE(Can.TEMP t, Can.CALL (ce, earg)) in (*CALL as a direct subexpression of MOVE*)
                       (se @ sarg @ [call_stmt], Can.TEMP t)
 
         | IR.ESEQ (s, e) ->
                       let cst = canonize_stmt s in
                       let (st ,ce) = canonize_expr e in
                       (cst @ st, ce)
+        
+
+and canonize_stmt (s : IR.stmt ) : Can.stmt list =
+
+  match s with
+
+    | IR.MOVE (e1, e2) -> let (s1, ce1) = canonize_expr e1 in
+                          let (s2, ce2) = canonize_expr e2 in
+                          s1 @ s2 @ [Can.MOVE (ce1, ce2)]
+    
+    | IR.EXP e  -> let (s, e) = canonize_expr e in
+                   s @ [Can.EXP e]
+    
+    | IR.JUMP (e, tlst) -> let(s, ce) = canonize_expr e in
+                           s @ [Can.JUMP(ce, tlst)]
+    
+    | IR.CJUMP (op, e1, e2, l1, l2) -> let (s1, ce1) = canonize_expr e1 in
+                                       let (s2, ce2) = canonize_expr e2 in
+                                       s1 @ s2 @ [Can.CJUMP (op, ce1, ce2, l1, l2)]
+
+    | IR.SEQ (s1, s2) -> let cs1 = canonize_stmt s1 in
+                         let cs2 = canonize_stmt s2 in
+                         cs1 @ cs2 
+    
+    | IR.LABEL lbl    -> [Can.LABEL lbl]
+
+
+end
+
+    
+
 
                                
                                 
