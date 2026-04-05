@@ -4,7 +4,9 @@ open Temp.Temp
 
 module Canonizer = struct
 
-
+  
+  
+                                   
   let rec canonize_expr (e : IR.eexpr) : Can.eexpr =
 
     match e with
@@ -14,7 +16,25 @@ module Canonizer = struct
         | IR.TEMP t   -> ([], Can.TEMP t)
         | IR.BINOP (op, e1, e2) -> let (s1, ce1) = canonize_expr e1 in
                                    let (s2, ce2) = canonize_expr e2 in
-                                   (s1 @ s2, Can.BINOP (op, ce1, ce2))
+                                   
+                                   (*taken from the book*)
+                                   let is_commute ((s : Can.stmts), (e :Can.expr)) : bool =
+                                      match (s, e) with
+                                          | ([],_) -> true
+                                          | (_, Can.CONST _) -> true
+                                          | (_, Can.NAME _) -> true
+                                          | ([Can.EXP (Can.CONST _)], _) ->true
+                                          | _ -> false
+                                   in
+
+                                   if is_commute(s2, ce1) then
+                                      (s1 @ s2, Can.BINOP (op, ce1, ce2))
+
+                                   else 
+                                      let t = fresh() in
+                                      let stash_e1 = [Can.MOVE (Can.TEMP t, ce1)] in
+                                      (s1 @ stash_e1 @ s2, Can.BINOP(op, Can.TEMP t, ce2))
+
 
         | IR.MEM e -> let (s, ce) = canonize_expr e in
                       (s, Can.MEM ce)
@@ -34,29 +54,29 @@ module Canonizer = struct
                       (cst @ st, ce)
         
 
-and canonize_stmt (s : IR.stmt ) : Can.stmt list =
+  and canonize_stmt (s : IR.stmt ) : Can.stmt list =
 
-  match s with
+    match s with
 
-    | IR.MOVE (e1, e2) -> let (s1, ce1) = canonize_expr e1 in
-                          let (s2, ce2) = canonize_expr e2 in
-                          s1 @ s2 @ [Can.MOVE (ce1, ce2)]
-    
-    | IR.EXP e  -> let (s, e) = canonize_expr e in
-                   s @ [Can.EXP e]
-    
-    | IR.JUMP (e, tlst) -> let(s, ce) = canonize_expr e in
-                           s @ [Can.JUMP(ce, tlst)]
-    
-    | IR.CJUMP (op, e1, e2, l1, l2) -> let (s1, ce1) = canonize_expr e1 in
-                                       let (s2, ce2) = canonize_expr e2 in
-                                       s1 @ s2 @ [Can.CJUMP (op, ce1, ce2, l1, l2)]
+      | IR.MOVE (e1, e2) -> let (s1, ce1) = canonize_expr e1 in
+                            let (s2, ce2) = canonize_expr e2 in
+                            s1 @ s2 @ [Can.MOVE (ce1, ce2)]
+      
+      | IR.EXP e  -> let (s, e) = canonize_expr e in
+                    s @ [Can.EXP e]
+      
+      | IR.JUMP (e, tlst) -> let(s, ce) = canonize_expr e in
+                            s @ [Can.JUMP(ce, tlst)]
+      
+      | IR.CJUMP (op, e1, e2, l1, l2) -> let (s1, ce1) = canonize_expr e1 in
+                                        let (s2, ce2) = canonize_expr e2 in
+                                        s1 @ s2 @ [Can.CJUMP (op, ce1, ce2, l1, l2)]
 
-    | IR.SEQ (s1, s2) -> let cs1 = canonize_stmt s1 in
-                         let cs2 = canonize_stmt s2 in
-                         cs1 @ cs2 
-    
-    | IR.LABEL lbl    -> [Can.LABEL lbl]
+      | IR.SEQ (s1, s2) -> let cs1 = canonize_stmt s1 in
+                          let cs2 = canonize_stmt s2 in
+                          cs1 @ cs2 
+      
+      | IR.LABEL lbl    -> [Can.LABEL lbl]
 
 
 end
