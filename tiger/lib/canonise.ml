@@ -65,8 +65,8 @@ module Canonizer = struct
       | IR.EXP e  -> let (s, e) = canonize_expr e in
                     s @ [Can.EXP e]
       
-      | IR.JUMP (e, tlst) -> let(s, ce) = canonize_expr e in
-                            s @ [Can.JUMP(ce, tlst)]
+      | IR.JUMP (e, llst) -> let(s, ce) = canonize_expr e in      (*llst is list of labels*)
+                            s @ [Can.JUMP(ce, llst)]
       
       | IR.CJUMP (op, e1, e2, l1, l2) -> let (s1, ce1) = canonize_expr e1 in
                                         let (s2, ce2) = canonize_expr e2 in
