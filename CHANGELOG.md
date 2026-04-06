@@ -34,19 +34,24 @@ created a subdirectory `tiger0`
 - `temp.ml` has the `Temp` module which defines `temp` type for temporary registers some necessary functions
 - The entire logic for converting the tiger0 AST to MIPS code is written in `translate.ml`. 
     - Firstly, we convert tiger0 AST statements into IR instructions. The nested instructions are now flattened
-    - A `Map` is used to map variable names to temporaries. This has `string` as keys and `Temp.temp` as values. A temporary is generated for each user defined variable.
+    - An [`Ocaml Map`](https://ocaml.org/docs/maps) is used to map variable names to temporaries. This symbol table has `string` as keys and `Temp.temp` as values. A temporary is generated for each user defined variable.
     - Then, we do register allocation and spilling for the generated temporaries. The first 10 temporaries are naively allocated to `t0-t9` and others are spilled to the static data segment (`.data section`) of the MIPS assembly code using `t8` and `t9` as intermediate registers. The `get_loc` function handles the register allocation and spilling. It takes a temporary and outputs a physical register or a label in the data section.
     - MIPS Instruction Selection is done by the `ir_to_mips` function.
     - The driver function `compile` takes AST statements and emits MIPS code.
 - The `parser.mly` and `lexer.mll` for the tiger0 compiler is added in the directory `lib/parserlexer` and this directory has its own `dune` file to ensure `menhir` support
 
+**NB** : The register allocation for temporaries could be done only by converting `Temp.temp -> int`
+
 ## For Loops
 
 This assignment is done by modifying the compiler for the Language with variable<br>
 - Appropriate constructors are added in `ast.ml` and `ir.ml` to support for loops
-- Variable scoping is done using `Ocaml Map` data type
+- Variable scoping is done using [`Ocaml Map`](https://ocaml.org/docs/maps) data type. This is an immutable data structure. **A new symbol table is returned whenever a key-value pair is added**
+- So, adding the local variables of the for loop to the symbol table does not modify the variables in the outer scope
+- `st` gives the outer scope and `etap` gives the inner scope
+- The scope is restored after the block by returning `st`
+- Both `parser.mly` and `lexer.mll` are modified to support for loops 
 
-**NB** : The register allocation for temporaries could be done only by converting `Temp.temp -> int`
 
 ### TODO  
 **Mips emitter which takes Canonical Tree IR**
