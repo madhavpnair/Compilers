@@ -3,7 +3,8 @@
 **Name** : Madhav P Nair <br>
 **Roll number** : 112301020<br>
 
-The weekly work gets updated in `CHANGELOG.md`<br>
+The weekly work gets updated in `docs.md`<br>
+The `CHANGELOG.md` list the work done and the todo list<br>
 
 **Adding appropriate `.gitignore` files first**
 
