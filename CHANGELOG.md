@@ -55,9 +55,42 @@ This assignment is done by modifying the compiler for the Language with variable
 
 ## Lab 6
 ## Tree Intermediate Language
-
-- `tree.ml` has modules for both Tree IR and Canonical Tree IR. The types for Tree IR and Canonical Tree IR are carefully defined in the respective modules
+Three files are created in `lib/`
+- `tree.ml` has modules for both **Tree IR** and **Canonical Tree IR**. The types for Tree IR and Canonical Tree IR are carefully defined in the respective modules `IR` and `Can`
 - `canonise.ml` has Canonizer module which has functions to convert the Tree IR statement to Canonical IR statements
 - `temp.ml` defines the signature for the TEMP module and a generative module `Make()` to output modules having the TEMP signature. Two modules called `Temp` and `Label` are generated using this. These are used for the type definitions in `tree.ml`
+
+## Lab 7
+## Basic Blocks
+`basicblocks.ml` is created in `lib/` and `lib/tree.ml` is modified to solve this assignemet
+- The file `basicblocks.ml` defines a module type `INST` and a functor `BasicBlocks` which takes a module of INST type and gives out a module with block building functionality
+- A new module of `INST` type is defined using `Can` module in `tree.ml`
+
+## Lab8
+## Graphs
+`graphs.ml` defines a module type `MGRAPH` (mutable graph). <br>
+A generative module called `Make()` which takes no module and outputs a module of type `MGRAPH` is implemented in the same file.<br> All the functions defined in the signature are implemented here.
+
+
+## The Split up
+
+### Frontend
+- The frontend support (parsing and lexing) is done for language with variables and for loop.
+- This is placed in `tiger/lib/parserLexer` folder. This folder has a `parser.mly`, `lexer.mll` and an own dune file
+
+### IR Code Generation
+- A simple IR is defined for tiger0 in `tiger/lib/tiger0/ir.ml`. The `tiger/lib/tiger0/translate.ml` can convert AST instructions to flat IR instructions
+- Tree IR and Canonical Tree IR are captured in `tiger/lib/tree.ml` in respective modules
+- `tiger/lib/canonise.ml` has the `Canonizer` module which implements the canonization of tree IR to Canonical IR
+- `tiger/lib/basicblocks.ml` has the `BasicBlocks` module which takes a module of type `INST` and outputs the module with block building functionality. A new module `CanInst` of type `INST` is added in `tree.ml` which uses `Can.stmt` as instruction type.
+
+### MIPS Emission
+- The MIPS backend is captured in `lib/backend/mips` folder.
+    - `reg.ml` has the registers and their pretty printing
+    - `inst.ml` captures the MIPS instructions and their pretty printing. The `resolve_label` function helps to convert label to string while pretty printing. 
+    - `mips.ml` contains the function to convert label to string (which is fed into `resolve_label`) and the top-level function to do the pretty printing using the pretty printers for registers and instructions.
+- The instruction selection for tiger0 from the simple IR is done in `tiger/lib/tiger0/translate.ml`
+
 ### TODO  
 **Mips emitter which takes Canonical Tree IR**
+
