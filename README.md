@@ -5,6 +5,7 @@
 
 The weekly work gets updated in `docs.md`<br>
 The `CHANGELOG.md` lists the work done and the todo list<br>
+A more detailed version of `CHANGELOG.md` including the implementation details and file structure is provided at the end of `docs.md`<br>
 
 **Adding appropriate `.gitignore` files first**
 
