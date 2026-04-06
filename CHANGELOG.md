@@ -5,10 +5,10 @@
 - This is placed in `tiger/lib/parserLexer` folder. This folder has a `parser.mly`, `lexer.mll` and an own dune file
 
 ### IR Code Generation
-- A simple IR is defined for tiger0 in `tiger/lib/tiger0/ir.ml`. The `tiger/lib/tiger0/translate.ml` can convert AST instructions to flat IR instructions
-- Tree IR and Canonical Tree IR are captured in `tiger/lib/tree.ml` in respective modules
-- `tiger/lib/canonise.ml` has the `Canonizer` module which implements the canonization of tree IR to Canonical IR
-- `tiger/lib/basicblocks.ml` has the `BasicBlocks` module which takes a module of type `INST` and outputs the module with block building functionality. A new module `CanInst` of type `INST` is added in `tree.ml` which uses `Can.stmt` as instruction type.
+- A simple IR is defined for tiger0 in `tiger/lib/tiger0/ir.ml`. The `tiger/lib/tiger0/translate.ml` generates flat IR instructions from AST statements
+- **Tree IR** and **Canonical Tree IR** are captured in `tiger/lib/tree.ml` in respective modules
+- `tiger/lib/canonise.ml` has the `Canonizer` module which implements the **canonization** of tree IR to Canonical IR
+- `tiger/lib/basicblocks.ml` has the `BasicBlocks` module which takes a module of type `INST` and outputs the **module with block building functionality**. A new module `CanInst` of type `INST` is added in `tree.ml` which uses `Can.stmt` as instruction type.
 
 ### MIPS Emission
 - The MIPS backend is captured in `lib/backend/mips` folder.
