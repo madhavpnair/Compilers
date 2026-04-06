@@ -21,6 +21,6 @@
 - implemented `MGRAPH` (mutable graphs module)
 
 ### TODO  
-**Mips emitter which takes Canonical Tree IR**
+**Mips emitter which takes Canonical Tree IR**<br>
 **Register allocation using Interference graph colouring**
 
