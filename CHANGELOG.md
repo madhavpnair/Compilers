@@ -31,14 +31,20 @@ created `tiger/lib/backend/mips` for capturing the ISA of mips and pretty printi
 created a subdirectory `tiger0`
 - `ast.ml` captures the AST for tiger0
 - `ir.ml` captures the AST for IR
-- `temp.ml` has the `Temp` module which defines `temp` type for temporary registers and `label` type for labels and some necessary functions to handle them
+- `temp.ml` has the `Temp` module which defines `temp` type for temporary registers some necessary functions
 - The entire logic for converting the tiger0 AST to MIPS code is written in `translate.ml`. 
     - Firstly, we convert tiger0 AST statements into IR instructions. The nested instructions are now flattened
-    - A `Map` is used to map variable names to temporaries. This has `string` as keys and `Temp.temp` as values. A temporary is generated for each variable.
-    - Then, we do register allocation and spilling for the generated temporaries. The first 10 temporaries are naively allocated to `t0-t9` and others are spilled to the static data segment (`.data section`) of the MIPS assembly code using `t8` and `t9` as intermediate registers. The `get_loc` function handles the register allocation and spilling. It takes a temporary and outputs a physical register or a label.
+    - A `Map` is used to map variable names to temporaries. This has `string` as keys and `Temp.temp` as values. A temporary is generated for each user defined variable.
+    - Then, we do register allocation and spilling for the generated temporaries. The first 10 temporaries are naively allocated to `t0-t9` and others are spilled to the static data segment (`.data section`) of the MIPS assembly code using `t8` and `t9` as intermediate registers. The `get_loc` function handles the register allocation and spilling. It takes a temporary and outputs a physical register or a label in the data section.
     - MIPS Instruction Selection is done by the `ir_to_mips` function.
     - The driver function `compile` takes AST statements and emits MIPS code.
+- The `parser.mly` and `lexer.mll` for the tiger0 compiler is added in the directory `lib/parserlexer` and this directory has its own `dune` file to ensure `menhir` support
 
+## For Loops
+
+This assignment is done by modifying the compiler for the Language with variable<br>
+- Appropriate constructors are added in `ast.ml` and `ir.ml` to support for loops
+- Variable scoping is done using `Ocaml Map` data type
 
 **NB** : The register allocation for temporaries could be done only by converting `Temp.temp -> int`
 
