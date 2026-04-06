@@ -42,6 +42,7 @@ created a subdirectory `tiger0`
 
 **NB** : The register allocation for temporaries could be done only by converting `Temp.temp -> int`
 
+## Lab 5
 ## For Loops
 
 This assignment is done by modifying the compiler for the Language with variable<br>
@@ -52,6 +53,11 @@ This assignment is done by modifying the compiler for the Language with variable
 - The scope is restored after the block by returning `st`
 - Both `parser.mly` and `lexer.mll` are modified to support for loops 
 
+## Lab 6
+## Tree Intermediate Language
 
+- `tree.ml` has modules for both Tree IR and Canonical Tree IR. The types for Tree IR and Canonical Tree IR are carefully defined in the respective modules
+- `canonise.ml` has Canonizer module which has functions to convert the Tree IR statement to Canonical IR statements
+- `temp.ml` defines the signature for the TEMP module and a generative module `Make()` to output modules having the TEMP signature. Two modules called `Temp` and `Label` are generated using this. These are used for the type definitions in `tree.ml`
 ### TODO  
 **Mips emitter which takes Canonical Tree IR**
