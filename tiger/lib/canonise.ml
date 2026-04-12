@@ -1,12 +1,9 @@
 
 open Tree
-open Temp.Temp
+open Temp
 
 module Canonizer = struct
 
-  
-  
-                                   
   let rec canonize_expr (e : IR.eexpr) : Can.eexpr =
 
     match e with
@@ -31,7 +28,7 @@ module Canonizer = struct
                                       (s1 @ s2, Can.BINOP (op, ce1, ce2))
 
                                    else (*not safe to commute - stash ce1 in t and later use t in BINOP*)
-                                      let t = fresh() in
+                                      let t = Temp.fresh() in
                                       let stash_ce1 = [Can.MOVE (Can.TEMP t, ce1)] in
                                       (s1 @ stash_ce1 @ s2, Can.BINOP(op, Can.TEMP t, ce2))
 
@@ -44,7 +41,7 @@ module Canonizer = struct
                       let carg = List.map canonize_expr elst in
                       let sarg = List.concat (List.map fst carg) in  (*list of every side effect from every argument*)
                       let earg = List.map snd carg in
-                      let t = fresh() in
+                      let t = Temp.fresh() in
                       let call_stmt = Can.MOVE(Can.TEMP t, Can.CALL (ce, earg)) in (*CALL as a direct subexpression of MOVE*)
                       (se @ sarg @ [call_stmt], Can.TEMP t)
 
@@ -81,13 +78,22 @@ module Canonizer = struct
 
 end
 
-    
 
 
-                               
-                                
+module CanInst = struct           (*structural subtyping will treat CanInst as INST type*)
+      type t = Can.stmt
+      let isJumpLike (t : Can.stmt) : bool =
+        match t with
+            | JUMP (e, llst) -> true
+            | CJUMP (op, e1, e2, l1, l2) -> true
+            | _ -> false
         
+      let isTarget (t : Can.stmt) : bool =
+        match t with
+            | LABEL l -> true
+            | _ -> false
 
+end
 
 
 
