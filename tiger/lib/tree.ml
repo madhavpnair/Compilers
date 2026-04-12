@@ -1,5 +1,4 @@
 open Temp
-open Basicblocks
 
 type binop = PLUS | MINUS | MUL | DIV
             | AND | OR
@@ -52,7 +51,10 @@ module Can  = struct
 
 end
 
-module CanInst (I : INST) = struct
+
+(*this module is compatible for BasicBlocks functor*)
+
+module CanInst = struct           (**structural subtyping will treat CanInst as INST type, also type t is not opaque**)
       type t = Can.stmt
       let isJumpLike (t : Can.stmt) : bool =
         match t with
@@ -66,5 +68,7 @@ module CanInst (I : INST) = struct
             | _ -> false
 
 end
+
+
 
 
