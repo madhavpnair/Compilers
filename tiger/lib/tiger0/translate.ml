@@ -31,7 +31,7 @@ let rec translate_expr (e : Ast.expr) (st : env_t) : (Temp.temp * Ir.inst list) 
       let res = Temp.newTemp () in  (*the result is stored in this temp reg*)
       let inst_for_op = BinOp (res, t1, map_binOp op, t2) in
       (res, insts1 @ insts2 @ [inst_for_op])
-
+  
 let rec translate_stmt (s : Ast.stmt) (st : env_t) : (Ir.inst list * env_t) =
   match s with
   | Assign (name, exp) ->
@@ -173,7 +173,8 @@ let ir_to_mips (stmt : Ir.inst) : (string, Reg.t) Inst.t list =
 (*this is the driver code*)
 
 let compile (prog : Ast.stmt list) : string = 
-  let rec ast_to_ir pgm st = 
+
+  let rec ast_to_ir (pgm : Ast.stmt list) (st : env_t) = 
     match pgm with
     | [] -> []
     | s :: rest -> 
@@ -187,14 +188,20 @@ let compile (prog : Ast.stmt list) : string =
   let mips_instrs = List.concat (List.map ir_to_mips ir_list) in
 
   let pr_reg = Reg.pretty in
-  let body = List.map (fun i -> 
-      match i with 
-      | Inst.Label _ -> Inst.pretty pr_reg i
-      | _ -> "  " ^ Inst.pretty pr_reg i
-      ) mips_instrs in
+  let pr_instr = Inst.pretty in
   
+  (*formatting the labels while printing mips assembly*)
+  let match_instr i =  
+    match i with 
+      | Inst.Label _ -> pr_instr pr_reg i
+      | _ -> "  " ^ pr_instr pr_reg i
+  in
+  let body = List.map match_instr mips_instrs in
+  
+
   data_sec ^ "\n.text\n.globl main\n\nmain:\n" ^ 
   (String.concat "\n" body) ^ 
   "\n  li $v0, 10\n  syscall" 
-  
-  (*li $v0, 10; syscall is exit syscall*)
+
+(*li $v0, 10; syscall is exit syscall*)
+
