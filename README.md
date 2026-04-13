@@ -3,11 +3,24 @@
 **Name** : Madhav P Nair <br>
 **Roll number** : 112301020<br>
 
+**Adding appropriate `.gitignore` files first**
+
 The weekly work gets updated in `docs.md`<br>
 The `CHANGELOG.md` lists the work done and the todo list<br>
 A more detailed version of `CHANGELOG.md` including the implementation details and file structure is provided at the end of `docs.md`<br>
 
-**Adding appropriate `.gitignore` files first**
+## Invoking the Compiler
+**`dune exec tc -- foo.tig`** emits the spim ready mips assembly code. <br>
+
+run `dune exec tc foo.tig > mips.asm && spim -file mips.asm` from the root folder (tiger) to get the result of spim execution
+
+## Additional tests
+`tiger/test` has tests for graph module, canoniser and basic blocks<br>
+- run `dune exec ./test/test_tiger.exe` for testing canoniser and basic blocks
+- run `dune exec ./test/test_graph.exe` for testing graph module
+- tiger source codes are included as `test0.tig` to `test7.tig`. This can be used as argument for invoking the compiler.
+
+
 
 
 <!-- # 112301020-compilers
