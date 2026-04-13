@@ -68,6 +68,7 @@ type dummy_stmt =
   | CJUMP of dummy_label * dummy_label (*true label * false label*)
   | MOVE 
   | EXP 
+  | LABEL_JUMP of dummy_label * dummy_label  (*both label and jump*)
 
 (*this dummy module helps us to test the basicblocks w/o taking CanInst module as input*)
 module DummyInst : INST with type t = dummy_stmt = struct
@@ -104,9 +105,12 @@ let () =
     LABEL "L_false";
     EXP;
     JUMP "L_done";
-    
+
+    LABEL_JUMP ("L_testl", "L_testj");
+
     LABEL "L_done";
-    MOVE
+    MOVE;
+    LABEL_JUMP ("L_halt", "L_halt");
   ] in
 
   (* Run the algorithm *)
@@ -122,6 +126,7 @@ let () =
     | CJUMP (l1, l2) -> Printf.printf "  [Jump]     CJUMP to %s or %s\n" l1 l2
     | MOVE    -> print_endline "  [Ordinary] MOVE"
     | EXP     -> print_endline "  [Ordinary] EXP"
+    | LABEL_JUMP (l1, l2) -> Printf.printf "  [BOTH]     LABEL %s + JUMP to %s\n" l1 l2
   in
 
   (* Print the separated blocks *)
