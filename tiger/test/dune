@@ -1,3 +1,6 @@
-(test
- (name test_tiger)
+(tests
+ (names test_tiger test_graph)
  (libraries tiger))
+
+; added test_graph for graph module
+; test -> tests and name -> names
