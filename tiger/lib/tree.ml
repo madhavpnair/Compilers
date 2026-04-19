@@ -70,5 +70,45 @@ module CanInst = struct           (**structural subtyping will treat CanInst as 
 end
 
 
+(*pretty printer for Canonical IR - added to_string function in Temp for this*)
+module IRPrint = struct
+
+  let print_binop (op : binop) : string = 
+    match op with
+     | PLUS -> "PLUS"
+     | MINUS -> "MINUS"
+     | MUL -> "MUL"
+     | DIV -> "DIV"
+     | AND -> "AND"
+     | OR -> "OR"
+     | LSHIFT -> "LSHIFT"
+     | RSHIFT  -> "RSHIFT"
+     | ARSHIFT -> "ARSHIFT"
+     | XOR -> "XOR"
+
+  let rec expr_to_string = function
+    | Can.CONST i -> string_of_int i
+    | Can.NAME l  -> Label.to_string l
+    | Can.TEMP t  -> Temp.to_string t
+    | Can.MEM e   -> Printf.sprintf "MEM(%s)" (expr_to_string e)
+    | Can.BINOP (op, e1, e2) -> 
+        Printf.sprintf "BINOP(%s, %s, %s)" (print_binop op ) (expr_to_string e1) (expr_to_string e2)
+    | Can.CALL (f, args) ->
+        let arg_str = String.concat ", " (List.map expr_to_string args) in
+        Printf.sprintf "CALL(%s, [%s])" (expr_to_string f) arg_str
+
+  let stmt_to_string = function
+    | Can.MOVE (e1, e2) -> 
+        Printf.sprintf "  MOVE(%s, %s)" (expr_to_string e1) (expr_to_string e2)
+    | Can.EXP e -> 
+        Printf.sprintf "  EXP(%s)" (expr_to_string e)
+    | Can.JUMP (e, _) -> 
+        Printf.sprintf "  JUMP(%s)" (expr_to_string e)
+    | Can.CJUMP (_, e1, e2, t, f) -> 
+        Printf.sprintf "  CJUMP(%s, %s, T:%s, F:%s)" 
+          (expr_to_string e1) (expr_to_string e2) (Label.to_string t) (Label.to_string f)
+    | Can.LABEL l -> 
+        Printf.sprintf "LABEL %s:" (Label.to_string l)
+end
 
 
