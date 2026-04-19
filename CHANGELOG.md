@@ -26,7 +26,7 @@
 ## TODO  
 - **Translate tiger1 AST to Tree IR**
 - **Mips emitter which takes Canonical Tree IR**
-- **Register allocation using Interference graph colouring**
+
 
 
 **See `docs.md` for a detailed breakdown and file structure**
