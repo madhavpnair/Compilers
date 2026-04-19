@@ -51,7 +51,7 @@ type ('l, 'r) t =
   | Label of 'l
 
 
-
+(*pr_r is Reg.pretty function*)
 
 let pretty_operand pr_r = function
   | Reg r -> pr_r r
@@ -98,7 +98,7 @@ let pretty pr_r = function
   | Sw (rd, label) -> Printf.sprintf "sw %s, %s" (pr_r rd) label
   | Sd (rd, label) -> Printf.sprintf "sd %s, %s" (pr_r rd) label
 
-  | Label label -> Printf.sprintf "%s:" label
+  | Label label -> Printf.sprintf "%s:" label  (*exclusive :*)
 
   | _ -> "unimplemented instruction"
 
