@@ -1,5 +1,5 @@
 (tests
- (names test_tiger test_graph)
+ (names test_canoniser test_graph test_basicblocks)
  (libraries tiger))
 
 ; added test_graph for graph module
