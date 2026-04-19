@@ -10,15 +10,18 @@ The `CHANGELOG.md` lists the work done and the todo list<br>
 A more detailed version of `CHANGELOG.md` including the implementation details and file structure is provided at the end of `docs.md`<br>
 
 ## Invoking the Compiler
-**`dune exec tc -- foo.tig`** emits the spim ready mips assembly code. <br>
+**`dune exec tc -- foo.tig`** emits spim-ready mips assembly code. <br>
 
-run `dune exec tc foo.tig > mips.asm && spim -file mips.asm` from the root folder (tiger) to get the result of spim execution
+run `dune exec tc foo.tig > mips.asm && spim -file mips.asm` to get the result of spim execution.
 
 ## Additional tests
-`tiger/test` has tests for graph module, canoniser and basic blocks<br>
-- run `dune exec ./test/test_tiger.exe` for testing canoniser and basic blocks
+`tiger/test` has specific tests for graph module, canoniser and basic blocks<br>
+- run `dune exec ./test/test_canoniser.exe` for testing canoniser 
+- run `dune exec ./test/test_basicblocks.exe` for testing basic blocks
 - run `dune exec ./test/test_graph.exe` for testing graph module
-- tiger source codes are included as `test0.tig` to `test7.tig`. This can be used as argument for invoking the compiler.
+- tiger source codes are included as `test0.tig` to `test7.tig`. This can be used as argument for invoking the compiler.<br>
+eg : run `dune exec tc ./test/test0.tig` from the root (tiger) directory to emit spim-ready mips assembly
+
 
 
 
