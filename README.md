@@ -11,7 +11,8 @@ A more detailed version of `CHANGELOG.md` including the implementation details a
 
 ## Test Stack Machine
 **`dune exec ec -- testfile`** gives the stack machine instructions as output for the expression language code in the input file<br>
-Two test files `test_division` and `test_parentheses` are provided
+Two test files `test_division.expr` and `test_parentheses.expr` are provided.<br>
+The stack machine can also be tested by giving some expression in command line after running `dune exec ec`
 ## Invoking the Compiler
 **`dune exec tc -- foo.tig`** emits spim-ready mips assembly code. <br>
 
