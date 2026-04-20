@@ -5,9 +5,9 @@
 
 **Adding appropriate `.gitignore` files first**
 
-The weekly work gets updated in `docs.md`<br>
-The `CHANGELOG.md` lists the work done and the todo list<br>
-A more detailed version of `CHANGELOG.md` including the implementation details and file structure is provided at the end of `docs.md`<br>
+The weekly work gets updated in [`docs.md`](./docs.md)<br>
+The [`CHANGELOG.md`](./CHANGELOG.md) lists the work done and the todo list<br>
+A more detailed version of [`CHANGELOG.md`](./CHANGELOG.md) including the implementation details and file structure is provided at the end of [`docs.md`](./docs.md)<br>
 
 ## Test Stack Machine
 **`dune exec ec -- testfile`** gives the stack machine instructions as output for the expression language code in the input file<br>
@@ -19,7 +19,7 @@ The stack machine can also be tested by giving some expression in command line a
 run `dune exec tc foo.tig > mips.asm && spim -file mips.asm` to get the result of spim execution.
 
 ## Additional tests
-`tiger/test` has specific tests for graph module, canoniser and basic blocks<br>
+[`tiger/test`](./tiger/test/) has specific tests for graph module, canoniser and basic blocks<br>
 - run `dune exec ./test/test_canoniser.exe` for testing canoniser 
 - run `dune exec ./test/test_basicblocks.exe` for testing basic blocks
 - run `dune exec ./test/test_graph.exe` for testing graph module
