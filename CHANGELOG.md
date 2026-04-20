@@ -29,4 +29,4 @@
 
 
 
-**See `docs.md` for a detailed breakdown and file structure**
+**See [`docs.md`](./docs.md) for a detailed breakdown and file structure**

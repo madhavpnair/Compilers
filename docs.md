@@ -1,5 +1,5 @@
 Here the weekly work gets updated<br>
-**A more detailed version of the `CHANGELOG.md` is given at the end**
+**A more detailed version of [`CHANGELOG.md`](./CHANGELOG.md) is given at the end**
 
 ## 02-02-2026 to 09-02-2026
 ## Stack Machine
@@ -78,10 +78,10 @@ A generative module called `Make()` which takes no module and outputs a module o
 
 ### Frontend
 - The frontend support (parsing and lexing) is done for language with variables and for loop.
-- This is placed in `tiger/lib/parserLexer` folder. This folder has a `parser.mly`, `lexer.mll` and an own `dune` file
+- This is placed in [`tiger/lib/Frontend`](./tiger/lib/Frontend) folder. This folder has a [`parser.mly`](./tiger/lib/Frontend/parser.mly), [`lexer.mll`](./tiger/lib/Frontend/lexer.mll) and an own [`dune`](./tiger/lib/Frontend/dune) file
 
 ### IR Code Generation
-- A simple IR is defined for tiger0 in `tiger/lib/tiger0/ir.ml`
+- A simple IR is defined for tiger0 in [`tiger/lib/tiger0/ir.ml`](./tiger/lib/tiger0/ir.ml)
 - The `tiger/lib/tiger0/translate.ml` generates flat IR instructions from AST statements
 - **Tree IR** and **Canonical Tree IR** are captured in `tiger/lib/tree.ml` in respective modules
 - `tiger/lib/canonise.ml` has the `Canonizer` module which implements the **canonization** of tree IR to Canonical IR
