@@ -9,6 +9,9 @@ The weekly work gets updated in `docs.md`<br>
 The `CHANGELOG.md` lists the work done and the todo list<br>
 A more detailed version of `CHANGELOG.md` including the implementation details and file structure is provided at the end of `docs.md`<br>
 
+## Test Stack Machine
+**`dune exec ec -- testfile`** gives the stack machine instructions as output for the expression language code in the input file<br>
+Two test files `test_division` and `test_parentheses` are provided
 ## Invoking the Compiler
 **`dune exec tc -- foo.tig`** emits spim-ready mips assembly code. <br>
 
